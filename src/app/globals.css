@@ -1,0 +1,83 @@
+@import "tailwindcss";
+
+:root {
+  --background: #0b0b0f;
+  --foreground: #f0f0f0;
+  --card-bg: #14141c;
+  --card-hover: #1c1c2a;
+  --accent: #7c5cfc;
+  --accent-light: #9d7fff;
+  --accent-glow: rgba(124, 92, 252, 0.15);
+  --muted: #6b6b7b;
+  --border: #1e1e2a;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans, Arial, Helvetica, sans-serif);
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: #2a2a3a;
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #3a3a4a;
+}
+
+/* Gradient text utility */
+.text-gradient {
+  background: linear-gradient(135deg, #7c5cfc, #a855f7);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Anime card hover effect */
+.anime-card {
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.anime-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 30px rgba(124, 92, 252, 0.12);
+}
+
+/* Glow animation for accent elements */
+@keyframes pulse-glow {
+  0%, 100% { box-shadow: 0 0 5px var(--accent-glow); }
+  50% { box-shadow: 0 0 20px var(--accent-glow); }
+}
+.glow-accent {
+  animation: pulse-glow 3s ease-in-out infinite;
+}
+
+/* Loading skeleton */
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+.skeleton {
+  background: linear-gradient(
+    90deg,
+    #14141c 25%,
+    #1c1c2a 50%,
+    #14141c 75%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 1.5s ease-in-out infinite;
+}

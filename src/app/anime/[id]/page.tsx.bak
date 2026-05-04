@@ -1,0 +1,5 @@
+import AnimeDetailClient from "./AnimeDetailClient";
+
+export default function AnimeDetailPage() {
+  return <AnimeDetailClient />;
+}
